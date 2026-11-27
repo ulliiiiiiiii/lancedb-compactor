@@ -1,0 +1,13 @@
+[Unit]
+Description=Compact LanceDB tables and remove old versions
+
+[Service]
+Type=oneshot
+# adjust the path to your database; --keep-manifests is optional, see the README
+ExecStart=%h/.local/bin/lancedb-compactor %h/data/knowledge.lancedb --older-than 1h --min-free-memory 2G --keep-manifests 500
+Nice=10
+IOSchedulingClass=idle
+# a compaction that needs more memory than this ends itself instead of the machine swapping
+MemoryMax=2G
+MemorySwapMax=0
+TimeoutStartSec=1h

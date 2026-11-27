@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lancedb-compactor"
+version = "0.1.0"
+description = "Keep LanceDB tables small: compact and drop old versions only when there is memory for it, prune old manifests cheaply."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "ulliiiiiiiii" }]
+dependencies = ["lancedb>=0.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+lancedb-compactor = "lancedb_compactor:main"
+
+[project.urls]
+Homepage = "https://github.com/ulliiiiiiiii/lancedb-compactor"
+
+[tool.setuptools]
+py-modules = ["lancedb_compactor"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
