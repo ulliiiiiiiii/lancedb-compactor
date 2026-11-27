@@ -38,7 +38,7 @@ optimize with `--delete-unverified`. Only one data fragment was live, so there w
 version stays; optimize removed old versions and files. All 9,319 rows had the same checksum before and after.
 
 ```text
-documents: manifests 401 -> 50, data files 201 -> 201, size 19.1 MiB -> 18.8 MiB, 351 old manifests pruned, optimize skipped: not enough free memory
+documents: manifests 401 -> 50, data files 201 -> 201, size 19.1 MiB -> 18.8 MiB, 351 old manifests pruned, optimize skipped: not enough free memory (or unknown)
 documents: manifests 50 -> 1, data files 201 -> 176, size 18.8 MiB -> 18.5 MiB, optimize 0.0 s, version 64783 -> 64783
 documents: manifests 1 -> 1, data files 176 -> 1, size 18.5 MiB -> 17.4 MiB, optimize 0.0 s, version 64783 -> 64783
 ```
